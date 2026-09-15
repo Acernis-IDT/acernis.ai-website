@@ -4,7 +4,7 @@ import { useLanguage } from "@/lib/i18n";
 
 const PdfViewer = dynamic(() => import("@/components/PdfViewer"), { ssr: false });
 
-const PDF_URL = "/AI%20Driven%20Autonomous%20Networks_Whitepaper_10062026.pdf";
+const PDF_URL = "/AI%20Driven%20Autonomous%20Networks_Whitepaper%201.pdf";
 
 export default function CaseStudyPage() {
   const { t } = useLanguage();
