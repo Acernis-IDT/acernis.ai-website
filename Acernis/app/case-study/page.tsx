@@ -1,5 +1,10 @@
 "use client";
+import dynamic from "next/dynamic";
 import { useLanguage } from "@/lib/i18n";
+
+const PdfViewer = dynamic(() => import("@/components/PdfViewer"), { ssr: false });
+
+const PDF_URL = "/AI%20Driven%20Autonomous%20Networks_Whitepaper_10062026.pdf";
 
 export default function CaseStudyPage() {
   const { t } = useLanguage();
@@ -41,18 +46,10 @@ export default function CaseStudyPage() {
         </div>
       </section>
 
-      {/* ── Coming Soon ── */}
-      <section className="px-6 pt-16 pb-24">
-        <div className="max-w-4xl mx-auto flex flex-col items-center text-center gap-4">
-          <div className="w-14 h-14 rounded-full flex items-center justify-center mb-2" style={{ backgroundColor: "#F0FDF4" }}>
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-              <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 15v-4m0-4h.01" stroke="#07644D" strokeWidth="2" strokeLinecap="round"/>
-            </svg>
-          </div>
-          <h2 className="text-2xl font-bold" style={{ color: "#0A0A0A" }}>Coming Soon</h2>
-          <p className="text-base max-w-md" style={{ color: "#6B7280" }}>
-            An updated version of this whitepaper is being prepared. Check back shortly.
-          </p>
+      {/* ── PDF Viewer (canvas-rendered, no download) ── */}
+      <section className="px-6 pt-10">
+        <div className="max-w-4xl mx-auto">
+          <PdfViewer url={PDF_URL} />
         </div>
       </section>
 
